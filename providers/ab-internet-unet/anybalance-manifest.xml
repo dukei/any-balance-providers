@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <provider>
-	<id version="4">ab-internet-unet</id>
+	<id version="5">ab-internet-unet</id>
 	<api flags="no_browser"/>
 	<name>Unet (Беларусь)</name>
 	<description html="true"><![CDATA[
-	<p>Предоставляет информацию о балансе интрнет провайдера Unet</p>
+	<p>Предоставляет информацию о балансе интернет-провайдера Unet</p>
 	<p>Информация берется из личного кабинета https://my.unet.by/</p>
 	]]></description>
 	<author>AnyBalance Team &lt;info@anybalance.ru&gt;</author>
@@ -19,7 +19,10 @@
 	</files>
 	<counters>
 		<counter id="balance" name="Баланс" units=" р"/>
-		<!-- <counter id="accnum" name="Номер счёта" type="text"/> -->
+		<counter id="monthly_fee" name="Абонентская плата" units=" р"/>
+		<counter id="bonuses" name="Бонусы"/>
+		<counter id="status" name="Статус" type="text"/>
+		<counter id="accnum" name="Номер счёта" type="text"/>
 		<counter id="traf_inet" name="Трафик Интернет" units=" Mb"/>
 		<counter id="traf_unet" name="Трафик UNET.BY" units=" Mb"/>
 	</counters>

@@ -1,5 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <history>
+	<change version="5" date="2026-12-22">
+	- Адаптация под новый личный кабинет https://my.unet.by/ru/login (старый /api/login возвращает 404).
+	- Добавлена поддержка double-submit CSRF-токена Symfony.
+	- Добавлены счётчики: статус, абонентская плата, бонусы, номер счёта.
+	</change>
 	<change version="4" date="2016-12-28">
 	Округление до копеек
 	</change>

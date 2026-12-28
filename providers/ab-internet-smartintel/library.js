@@ -51,7 +51,7 @@ function isAvailable(param){
 //Замена пробелов и тэгов
 var replaceTagsAndSpaces = [/&nbsp;/ig, ' ', /&minus;/ig, '-', /<!--[\s\S]*?-->/g, '', /<[^>]*>/g, ' ', /\s{2,}/g, ' ', /^\s+|\s+$/g, ''];
 //Замена для чисел
-var replaceFloat = [/&minus;/ig, '-', /\s+/g, '', /,/g, '.'];
+var replaceFloat = [/&minus;/ig, '-', /\s+/g, '', /'/g, '', /,/g, '.', /\.([^.]*)(?=\.)/g, '$1', /^\./, '0.'];
 //Замена для Javascript строк
 var replaceSlashes = [/\\(.?)/g, function(str, n){
         switch (n) {
@@ -94,10 +94,47 @@ function replaceAll(value, replaces){
 }
 
 /**
- * Извлекает числовое значение из переданного текста
+ * Извлекает числовое значение из переданного текста.
+ * Корректно обрабатывает разные форматы разделителей: "2.180,00", "2.180.00",
+ * "2 180,00", "2,180.00", а также "2.180" (точка как разделитель разрядов).
  */
 function parseBalance(text){
-    var val = getParam(html_entity_decode(text).replace(/\s+/g, ''), null, null, /(-?\d[\d.,]*)/, replaceFloat, parseFloat);
+    var str = html_entity_decode(text).replace(/\s+/g, '');
+    var matches = /(-?\d[\d.,]*)/.exec(str);
+    var val;
+    if (matches) {
+        var num = matches[1];
+        var lastDot = num.lastIndexOf('.');
+        var lastComma = num.lastIndexOf(',');
+        if (lastDot >= 0 && lastComma >= 0) {
+            // Присутствуют оба разделителя: правый - десятичный, левый - разделитель разрядов
+            var decIndex = lastDot > lastComma ? lastDot : lastComma;
+            num = num.slice(0, decIndex).replace(/[.,]/g, '') + '.' + num.slice(decIndex + 1).replace(/[.,]/g, '');
+        } else if (lastDot >= 0 || lastComma >= 0) {
+            var sep = lastDot >= 0 ? '.' : ',';
+            var parts = num.split(sep);
+            if (parts.length > 2) {
+                // Разделитель повторяется: обычно это разделитель разрядов,
+                // но если после последнего не 3 цифры, он десятичный ("2.180.00")
+                if (parts[parts.length - 1].length === 3) {
+                    num = parts.join('');
+                } else {
+                    var frac = parts.pop();
+                    num = parts.join('') + '.' + frac;
+                }
+            } else {
+                // Один разделитель: три цифры после него и ненулевая целая часть -
+                // это разделитель разрядов ("2.180" = 2180), иначе десятичный
+                var intPart = parts[0].replace(/^-/, '');
+                if (parts[1].length === 3 && !/^0+$/.test(intPart)) {
+                    num = parts[0] + parts[1];
+                } else {
+                    num = parts[0] + '.' + parts[1];
+                }
+            }
+        }
+        val = parseFloat(num);
+    }
     AnyBalance.trace('Parsing balance (' + val + ') from: ' + text);
     return val;
 }

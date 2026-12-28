@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <provider>
-  <id version="1">ab-internet-smartintel</id>
+  <id version="2">ab-internet-smartintel</id>
   <name>SmartIntel (Орехово-Зуево)</name>
   <description>
     Получает баланс и информацию о тарифном плане для подмосковного интернет-провайдера SmartIntel (http://smartintel.ru), который предоставляет доступ в интернет в Орехово-Зуево, Ликино-Дулево, Демихово, Кабаново, Куровское, Губино.

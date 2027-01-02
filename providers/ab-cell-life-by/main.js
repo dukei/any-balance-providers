@@ -36,6 +36,7 @@ function saveTokens(json){
 
 function main(){
 	var prefs = AnyBalance.getPreferences();
+	AnyBalance.setDefaultCharset('utf-8');
 	
 /*	switch(prefs.source){
     case 'site':
